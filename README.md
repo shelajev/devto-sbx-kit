@@ -1,41 +1,52 @@
 # Review a DEV draft in Docker Sandboxes
 
-The sandbox keeps your DEV session separate from your everyday browser and its signed-in accounts. Share a paragraph with Codex in the terminal to find the first step a reader might miss. You handle sign-in and make any edits yourself.
+Keep a separate DEV login for writing. When you reopen the sandbox, you get the same Chromium profile alongside Codex, with none of the tabs or saved logins from your everyday browser. You can remove the sandbox when you no longer need that profile.
 
-## Choose a sign-in method
+In this example you open a draft yourself and paste a paragraph into Codex to find the first step a new reader might miss.
 
-These are local test instructions for the unpublished kits. Run the commands from the directory containing `devto-sbx-kit/README.md` and `github-signin-sbx-kit/provider.yaml`. You need [Docker Sandboxes](https://docs.docker.com/ai/sandboxes/) with `--display` available in `sbx create --help` and a [Codex login](https://developers.openai.com/codex/auth/).
+## Choose the sign-in method you use for DEV
 
-Both examples disable browser tools. Codex still has shell access to the sandbox profile, including sign-in data. Only sign in if you trust the agent with that session. The kits add network rules to existing sandbox permissions. The GitHub option allows all sandbox processes to reach GitHub, including repository pages. The Google option adds access to Google Accounts.
+You need [Docker Sandboxes](https://docs.docker.com/ai/sandboxes/) with `--display` available in `sbx create --help` and a [Codex login](https://developers.openai.com/codex/auth/).
+
+These community kits come from `olegselajev241` on Docker Hub. Chromium opens with its own profile. The DEV kit adds access to dev.to and its asset and media hosts. The GitHub option also allows access to github.com, including repository pages. The Google option adds access to Google Accounts.
+
+All three commands disable browser tools (`--kit-arg automation=off`) and shared skills (`--skills off`). Codex still has shell access to the profile, including sign-in data. Only sign in if you trust both the agent and the kits with that session.
 
 **GitHub**
 
 ```sh
 sbx create codex --name devto-github --display --skills off --kit-arg automation=off \
-  --kit docker.io/olegselajev241/sbx-chromium-display:2.2.4 --kit ./github-signin-sbx-kit/github-signin \
-  --kit ./devto-sbx-kit/devto && sbx run --name devto-github
+  --kit docker.io/olegselajev241/sbx-chromium-display:2.2.5 --kit docker.io/olegselajev241/sbx-github-signin:0.1.0 \
+  --kit docker.io/olegselajev241/sbx-devto:0.1.0 && sbx run --name devto-github
 ```
 
 **Google**
 
 ```sh
 sbx create codex --name devto-google --display --skills off --kit-arg automation=off \
-  --kit docker.io/olegselajev241/sbx-chromium-display:2.2.4 --kit docker.io/olegselajev241/sbx-google-signin:0.2.2 \
-  --kit ./devto-sbx-kit/devto && sbx run --name devto-google
+  --kit docker.io/olegselajev241/sbx-chromium-display:2.2.5 --kit docker.io/olegselajev241/sbx-google-signin:0.2.2 \
+  --kit docker.io/olegselajev241/sbx-devto:0.1.0 && sbx run --name devto-google
 ```
 
-Each command creates a separate sandbox without mounting your current directory. Chromium opens on your desktop. If Codex prompts you to sign in, follow its instructions in the terminal. For an existing sandbox, run only `sbx run --name devto-github` or `sbx run --name devto-google`.
+**Email and DEV password**
+
+```sh
+sbx create codex --name devto-email --display --skills off --kit-arg automation=off \
+  --kit docker.io/olegselajev241/sbx-chromium-display:2.2.5 \
+  --kit docker.io/olegselajev241/sbx-devto:0.1.0 && sbx run --name devto-email
+```
+
+Each command creates a separate sandbox without mounting your current directory. Chromium opens on your desktop. If Codex prompts you to sign in, follow its instructions in the terminal. For an existing sandbox, run only the `sbx run` part after `&&` with the same name (`devto-github`, `devto-google` or `devto-email`).
 
 ## Try a review before signing in
 
 Paste this fictional example into Codex.
 
-> My draft says "Start the app and visit localhost." What does a first-time contributor need to know? Suggest one change in chat. Leave the draft untouched.
+> My draft says "Start the app and visit localhost." What does a first-time contributor need to know? Suggest one change in chat.
 
-## Check the sign-in flow
+## Sign in to DEV
 
-
-In the sandbox browser, open [dev.to/enter](https://dev.to/enter) and choose the provider already connected to your DEV account. Review any permissions yourself. If DEV asks you to create or link an account, close the tab and check which provider you normally use. Keep credentials and verification codes out of chat.
+In the sandbox browser, open [dev.to/enter](https://dev.to/enter) and use your usual sign-in method. Review any permissions yourself. If you expected your drafts and see "Build your profile," stop and check which sign-in method you normally use. Keep credentials and verification codes out of chat.
 
 ## Review your draft paragraph
 

@@ -3,6 +3,7 @@ schemaVersion: "3"
 kind: mixin
 displayName: DEV Community draft review
 description: Read your draft on DEV and get feedback from Codex on excerpts you share.
+sourceUrl: https://github.com/shelajev/devto-sbx-kit
 licenses: [Apache-2.0]
 version: "0.1.0"
 requires:
