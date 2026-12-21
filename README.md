@@ -14,24 +14,24 @@ All three commands disable browser tools (`--kit-arg automation=off`) and shared
 
 ```sh
 sbx create codex --name devto-github --display --skills off --kit-arg automation=off \
-  --kit docker.io/olegselajev241/sbx-chromium-display:2.2.5 --kit docker.io/olegselajev241/sbx-github-signin:0.1.0 \
-  --kit docker.io/olegselajev241/sbx-devto:0.1.1 && sbx run --name devto-github
+  --kit docker.io/olegselajev241/sbx-chromium-display:2.2.6 --kit docker.io/olegselajev241/sbx-github-signin:0.1.0 \
+  --kit docker.io/olegselajev241/sbx-devto:0.1.2 && sbx run --name devto-github
 ```
 
 **Google**
 
 ```sh
 sbx create codex --name devto-google --display --skills off --kit-arg automation=off \
-  --kit docker.io/olegselajev241/sbx-chromium-display:2.2.5 --kit docker.io/olegselajev241/sbx-google-signin:0.2.3 \
-  --kit docker.io/olegselajev241/sbx-devto:0.1.1 && sbx run --name devto-google
+  --kit docker.io/olegselajev241/sbx-chromium-display:2.2.6 --kit docker.io/olegselajev241/sbx-google-signin:0.2.4 \
+  --kit docker.io/olegselajev241/sbx-devto:0.1.2 && sbx run --name devto-google
 ```
 
 **Email and DEV password**
 
 ```sh
 sbx create codex --name devto-email --display --skills off --kit-arg automation=off \
-  --kit docker.io/olegselajev241/sbx-chromium-display:2.2.5 \
-  --kit docker.io/olegselajev241/sbx-devto:0.1.1 && sbx run --name devto-email
+  --kit docker.io/olegselajev241/sbx-chromium-display:2.2.6 \
+  --kit docker.io/olegselajev241/sbx-devto:0.1.2 && sbx run --name devto-email
 ```
 
 Each command creates a separate sandbox without mounting your current directory. Chromium opens on your desktop. If Codex prompts you to sign in, follow its instructions in the terminal. For an existing sandbox, run only the `sbx run` part after `&&` with the same name (`devto-github`, `devto-google` or `devto-email`).
