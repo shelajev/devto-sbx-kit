@@ -2,10 +2,10 @@
 schemaVersion: "3"
 kind: mixin
 displayName: DEV Community
-description: Access DEV posts, drafts and media in sandbox Chromium.
+description: This sandbox is set up for DEV Community in Chromium. For posts and drafts, check the browser first if automation is enabled.
 sourceUrl: https://github.com/shelajev/devto-sbx-kit
 licenses: [Apache-2.0]
-version: "0.1.1"
+version: "0.1.2"
 requires:
   - chromium
 capabilities:
@@ -16,3 +16,6 @@ capabilities:
           - dev.to:443
           - assets.dev.to:443
           - media2.dev.to:443
+  - type: com.docker.sandbox/agent-context@1
+    config:
+      contentFile: ./context.md
